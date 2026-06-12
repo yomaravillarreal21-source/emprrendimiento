@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EnvíaFácil - Encomiendas y Logística</title>
+    <style>
+        /* --- ESTILOS GLOBALES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --azul-primario: #0f2c59;
+            --naranja-secundario: #ff6b35;
+            --gris-fondo: #f4f7f6;
+            --blanco: #ffffff;
+            --texto-oscuro: #333333;
+        }
+
+        body {
+            background-color: var(--gris-fondo);
+            color: var(--texto-oscuro);
+            line-height: 1.6;
+        }
+
+        /* --- HEADER Y NAVEGACIÓN --- */
+        header {
+            background-color: var(--azul-primario);
+            color: var(--blanco);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--naranja-secundario);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--naranja-secundario);
+        }
+
+        /* --- SECCIÓN HERO (PRINCIPAL) --- */
+        .hero {
+            background: linear-gradient(rgba(15, 44, 89, 0.8), rgba(15, 44, 89, 0.8)), 
+                        url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--blanco);
+            padding: 0 20px;
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            max-width: 600px;
+        }
+
+        .btn-principal {
+            background-color: var(--naranja-secundario);
+            color: var(--blanco);
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .btn-principal:hover {
+            background-color: #e0531f;
+        }
+
+        /* --- SECCIÓN DE SERVICIOS --- */
+        .servicios {
+            padding: 5rem 5%;
+            text-align: center;
+        }
+
+        .titulo-seccion {
+            font-size: 2.2rem;
+            color: var(--azul-primario);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .titulo-seccion::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--naranja-secundario);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .grid-servicios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .tarjeta-servicio {
+            background-color: var(--blanco);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .tarjeta-servicio:hover {
+            transform: translateY(-5px);
+        }
+
+        .tarjeta-servicio img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .contenido-servicio {
+            padding: 20px;
+        }
+
+        .contenido-servicio h3 {
+            color: var(--azul-primario);
+            margin-bottom: 10px;
+        }
+
+        /* --- SECCIÓN DE SEGUIMIENTO (RASTREO) --- */
+        .rastreo {
+            background-color: var(--azul-primario);
+            color: var(--blanco);
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .rastreo h2 {
+            margin-bottom: 20px;
+        }
+
+        .formulario-rastreo {
+            display: flex;
+            justify-content: center;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .formulario-rastreo input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 5px 0 0 5px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .formulario-rastreo button {
+            background-color: var(--naranja-secundario);
+            color: var(--blanco);
+            border: none;
+            padding: 0 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .formulario-rastreo button:hover {
+            background-color: #e0531f;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #0a1f3d;
+            color: #a0aec0;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVO --- */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+            nav ul li {
+                margin-left: 0;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+            .formulario-rastreo {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .formulario-rastreo input, .formulario-rastreo button {
+                border-radius: 5px;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>Envía<span>Fácil</span></h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#rastreo">Rastrear Envío</a></li>
+                <li><a href="#">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2>Tus encomiendas en manos expertas</h2>
+        <p>Envíos nacionales e internacionales con la rapidez y seguridad que tu negocio necesita. Monitoreo en tiempo real.</p>
+        <a href="#rastreo" class="btn-principal">Rastrear ahora</a>
+    </section>
+
+    <section id="servicios" class="servicios">
+        <h2 class="titulo-seccion">Nuestros Servicios de Logística</h2>
+        
+        <div class="grid-servicios">
+            <div class="tarjeta-servicio">
+                <img src="https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?auto=format&fit=crop&w=500&q=80" alt="Envío Express">
+                <div class="contenido-servicio">
+                    <h3>Envío Express Local</h3>
+                    <p>Entregas en menos de 24 horas dentro de la ciudad. Ideal para documentos y paquetes urgentes.</p>
+                </div>
+            </div>
+
+            <div class="tarjeta-servicio">
+                <img src="MOLLEPATA.jpg"Envío Nacional">
+                <div class="contenido-servicio">
+                    <h3>Encomiendas Nacionales</h3>
+                    <p>Conectamos provincias y regiones con salidas diarias y cobertura en todo el territorio nacional.</p>
+                </div>
+            </div>
+
+            <div class="tarjeta-servicio">
+                <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=500&q=80" alt="Carga Corporativa">
+                <div class="contenido-servicio">
+                    <h3>Logística para Empresas</h3>
+                    <p>Soluciones personalizadas de transporte de carga pesada, almacenamiento y distribución masiva.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="rastreo" class="rastreo">
+        <h2>Sigue tu Encomienda en Tiempo Real</h2>
+        <p style
